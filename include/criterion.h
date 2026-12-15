@@ -1,22 +1,31 @@
 #pragma once
 
-#include "../include/employee.h"
 #include <memory>
+#include <record.h>
 
 class Criterion {
 public:
     virtual ~Criterion() = default;
-    virtual bool check_record(std::weak_ptr<Employee>) const = 0;
+    virtual bool check_record(const Record&) const = 0;
 };
 
-class DepartmentCriterion: public Criterion {
-    std::string department;
+class PriceCriterion: public Criterion {
+    struct Impl;
+    std::unique_ptr<Impl> data;
 public:
-    DepartmentCriterion(const std::string&);
-    bool check_record(std::weak_ptr<Employee>) const override;
+    PriceCriterion(unsigned int);
+    bool check_record(const Record&) const override;
+};
+
+class VisitCountCriterion: public Criterion {
+    struct Impl;
+    std::unique_ptr<Impl> data;
+public:
+    VisitCountCriterion(std::size_t);
+    bool check_record(const Record&) const override;
 };
 
 class AllCriterion: public Criterion {
 public:
-    bool check_record(std::weak_ptr<Employee>) const override;
+    bool check_record(const Record&) const override;
 };

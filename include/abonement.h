@@ -1,0 +1,31 @@
+#pragma once
+
+#include "datetime.h"
+
+class Abonement {
+public:
+    virtual ~Abonement() = default;
+    virtual bool is_expried(const IDateTime&) = 0;
+};
+
+struct abonement_data;
+
+class MonthAbonement: public Abonement {
+    struct Impl;
+    std::unique_ptr<Impl> data;
+public:
+    MonthAbonement();
+    MonthAbonement(const IDateTime&);
+    bool is_expried(const IDateTime&) override;
+    const IDateTime& start_time();
+};
+
+class YearAbonement: public Abonement {
+    struct Impl;
+    std::unique_ptr<Impl> data;
+public:
+    YearAbonement();
+    YearAbonement(const IDateTime&);
+    bool is_expried(const IDateTime&) override;
+    const IDateTime& start_time();
+};
