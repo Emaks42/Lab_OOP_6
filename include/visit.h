@@ -5,9 +5,6 @@
 class Visit {
     struct Impl;
     std::unique_ptr<Impl> data;
-    IDateTime& time;
-    unsigned int price = 0;
-    bool by_abonement = false;
 public:
     Visit();
     Visit(const IDateTime&, unsigned int, bool);

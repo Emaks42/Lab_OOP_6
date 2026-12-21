@@ -33,17 +33,7 @@ public:
     friend std::ostream& operator<<(std::ostream&, const IDateTime&);
 };
 
-class SessionTableViewer{
+class TableViewer{
 public:
-    friend std::ostream& operator<<(std::ostream&, const SessionTable&);
-};
-
-class AbonementTableViewer{
-public:
-    friend std::ostream& operator<<(std::ostream&, const AbonementTable&);
-};
-
-class VisitTableViewer{
-public:
-    friend std::ostream& operator<<(std::ostream&, const VisitTable&);
+    friend std::ostream& operator<<(std::ostream&, const Table&);
 };

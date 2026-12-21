@@ -5,7 +5,8 @@
 class Abonement {
 public:
     virtual ~Abonement() = default;
-    virtual bool is_expried(const IDateTime&) = 0;
+    virtual bool is_expried(const IDateTime&) const = 0;
+    virtual const IDateTime& start_time() const = 0;
 };
 
 struct abonement_data;
@@ -16,8 +17,8 @@ class MonthAbonement: public Abonement {
 public:
     MonthAbonement();
     MonthAbonement(const IDateTime&);
-    bool is_expried(const IDateTime&) override;
-    const IDateTime& start_time();
+    bool is_expried(const IDateTime&) const override;
+    const IDateTime& start_time() const override;
 };
 
 class YearAbonement: public Abonement {
@@ -26,6 +27,6 @@ class YearAbonement: public Abonement {
 public:
     YearAbonement();
     YearAbonement(const IDateTime&);
-    bool is_expried(const IDateTime&) override;
-    const IDateTime& start_time();
+    bool is_expried(const IDateTime&) const override;
+    const IDateTime& start_time() const override;
 };
