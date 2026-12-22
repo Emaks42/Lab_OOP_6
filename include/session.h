@@ -18,5 +18,7 @@ public:
     const IDateTime& time() const;
     std::size_t visit_times() const;
     bool allowed_abonement() const;
+    bool operator==(const Session&) const;
+    bool operator<(const Session&) const;
 };
 

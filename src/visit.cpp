@@ -21,3 +21,7 @@ unsigned int Visit::price() const {
 const IDateTime& Visit::time() const {
     return data->time;
 }
+
+bool Visit::operator==(const Visit& other) const {
+    return other.is_by_abonement() == (*this).is_by_abonement() && other.time() == (*this).time() && other.price() == (*this).price();
+}

@@ -11,4 +11,5 @@ public:
     bool is_by_abonement() const;
     unsigned int price() const;
     const IDateTime& time() const;
+    bool operator==(const Visit&) const;
 };

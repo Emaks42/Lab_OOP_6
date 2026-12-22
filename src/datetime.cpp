@@ -42,7 +42,7 @@ DateTime::DateTime(unsigned int year, unsigned int month, unsigned int day, unsi
     }
 }
 
-bool DateTime::operator<(const IDateTime& other) {
+bool DateTime::operator<(const IDateTime& other) const {
     if (data->y < other.year()) {
          return true;
     }
@@ -64,7 +64,7 @@ bool DateTime::operator<(const IDateTime& other) {
     return false;
 }
 
-bool DateTime::operator>(const IDateTime& other) {
+bool DateTime::operator>(const IDateTime& other) const {
     if (data->y > other.year()) {
          return true;
     }
@@ -85,7 +85,7 @@ bool DateTime::operator>(const IDateTime& other) {
     }
     return false;
 }
-bool DateTime::operator==(const IDateTime& other) {
+bool DateTime::operator==(const IDateTime& other) const {
     return !(*this < other) && !(*this > other);
 }
 int DateTime::year() const {

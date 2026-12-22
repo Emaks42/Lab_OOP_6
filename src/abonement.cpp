@@ -76,10 +76,24 @@ bool YearAbonement::is_expried(const IDateTime& cur_time) const {
     }
 }
 
-const IDateTime& YearAbonement::start_time() {
+const IDateTime& YearAbonement::start_time() const {
     return data->start_time;
 }
 
-const IDateTime& MonthAbonement::start_time() {
+const IDateTime& MonthAbonement::start_time() const {
     return data->start_time;
+}
+
+bool MonthAbonement::operator==(const Abonement& other) const {
+    if (!dynamic_cast<const MonthAbonement*>(&other)) {
+        return false;
+    }
+    return other.start_time() == (*this).start_time();
+}
+
+bool YearAbonement::operator==(const Abonement& other) const {
+    if (!dynamic_cast<const YearAbonement*>(&other)) {
+        return false;
+    }
+    return other.start_time() == (*this).start_time();
 }

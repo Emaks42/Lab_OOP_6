@@ -37,3 +37,13 @@ std::size_t Session::visit_times() const {
 bool Session::allowed_abonement() const {
     return data->abonement_allowed;
 }
+bool Session::operator==(const Session& other) const {
+    return (*this).time() == other.time() && (*this).allowed_abonement() == other.allowed_abonement() && (*this).price() == other.price() && (*this).visit_times() == other.visit_times(); 
+}
+
+bool Session::operator<(const Session& other) const {
+    if (!((*this).time() == other.time())) {
+        return (*this).time() < other.time();
+    }
+    return (*this).price() < other.price();
+}

@@ -1,21 +1,8 @@
 #pragma once
 
 #include "table.h"
-
-class SessionTableSample: public TableSample {
-    struct Impl;
-    std::unique_ptr<Impl> data;
-public:
-    SessionTableSample();
-    SessionTableSample(const SessionTableSample&);
-    SessionTableSample(SessionTableSample&&) noexcept;
-    SessionTableSample& operator=(SessionTableSample);
-    void swap(SessionTableSample&);
-    const Record& operator[](std::size_t) const override;
-    Record& operator[](std::size_t) override;
-    void add(std::weak_ptr<Record>) override;
-    std::size_t size() const override;
-};
+#include <set>
+#include <vector>
 
 class SessionTable: public Table {
     struct Impl;
@@ -26,43 +13,12 @@ public:
     SessionTable(SessionTable&&) noexcept;
     SessionTable& operator=(SessionTable);
     void swap(SessionTable&);
-    virtual bool find_record(const Record&) override;
-    virtual bool add_record(const Record&) override;
-    virtual bool edit_record(const Record&) override;
-    virtual bool remove_record(const Record&) override;
-};
-
-class SessionTableSelector: public TableSelector {
-public:
-    virtual TableSample select_by(const Table&, const Criterion&) override;
-    virtual std::size_t count_by(const Table&, const Criterion&) override;
-};
-
-class SessionTableAggregator: public TableAggregator {
-public:
-    virtual int sum(const Table&) override;
-    virtual int mean(const Table&) override;
-    virtual std::vector<std::weak_ptr<Record>> top_n(const Table&, std::size_t) override;
-};
-
-class SessionTableCleaner: public TableCleaner {
-public:
-    virtual void remove_by(const Table&, const Criterion&) override;
-};
-
-class AbonementTableSample: public TableSample {
-    struct Impl;
-    std::unique_ptr<Impl> data;
-public:
-    AbonementTableSample();
-    AbonementTableSample(const AbonementTableSample&);
-    AbonementTableSample(AbonementTableSample&&) noexcept;
-    AbonementTableSample& operator=(AbonementTableSample);
-    void swap(AbonementTableSample&);
-    const Record& operator[](std::size_t) const override;
-    Record& operator[](std::size_t) override;
-    void add(std::weak_ptr<Record>) override;
-    std::size_t size() const override;
+    TablePseudoIterator& find_record(const Record&) override;
+    bool add_record(const Record&) override;
+    bool edit_record(const Record&, const Record&) override;
+    bool remove_record(const Record&) override;
+    TablePseudoIterator& begin() const;
+    TablePseudoIterator& end() const;
 };
 
 class AbonementTable: public Table {
@@ -74,43 +30,12 @@ public:
     AbonementTable(AbonementTable&&) noexcept;
     AbonementTable& operator=(AbonementTable);
     void swap(AbonementTable&);
-    virtual bool find_record(const Record&) override;
-    virtual bool add_record(const Record&) override;
-    virtual bool edit_record(const Record&) override;
-    virtual bool remove_record(const Record&) override;
-};
-
-class AbonementTableSelector: public TableSelector {
-public:
-    virtual TableSample select_by(const Table&, const Criterion&) override;
-    virtual std::size_t count_by(const Table&, const Criterion&) override;
-};
-
-class AbonementTableAggregator: public TableAggregator {
-public:
-    virtual int sum(const Table&) override;
-    virtual int mean(const Table&) override;
-    virtual std::vector<std::weak_ptr<Record>> top_n(const Table&, std::size_t) override;
-};
-
-class AbonementTableCleaner: public TableCleaner {
-public:
-    virtual void remove_by(const Table&, const Criterion&) override;
-};
-
-class VisitTableSample: public TableSample {
-    struct Impl;
-    std::unique_ptr<Impl> data;
-public:
-    VisitTableSample();
-    VisitTableSample(const VisitTableSample&);
-    VisitTableSample(VisitTableSample&&) noexcept;
-    VisitTableSample& operator=(VisitTableSample);
-    void swap(VisitTableSample&);
-    const Record& operator[](std::size_t) const override;
-    Record& operator[](std::size_t) override;
-    void add(std::weak_ptr<Record>) override;
-    std::size_t size() const override;
+    TablePseudoIterator& find_record(const Record&) override;
+    bool add_record(const Record&) override;
+    bool edit_record(const Record&, const Record&) override;
+    bool remove_record(const Record&) override;
+    TablePseudoIterator& begin() const;
+    TablePseudoIterator& end() const;
 };
 
 class VisitTable: public Table {
@@ -122,26 +47,52 @@ public:
     VisitTable(VisitTable&&) noexcept;
     VisitTable& operator=(VisitTable);
     void swap(VisitTable&);
-    virtual bool find_record(const Record&) override;
-    virtual bool add_record(const Record&) override;
-    virtual bool edit_record(const Record&) override;
-    virtual bool remove_record(const Record&) override;
+    TablePseudoIterator& find_record(const Record&) override;
+    bool add_record(const Record&) override;
+    bool edit_record(const Record&, const Record&) override;
+    bool remove_record(const Record&) override;
+    TablePseudoIterator& begin() const;
+    TablePseudoIterator& end() const;
 };
 
-class VisitTableSelector: public TableSelector {
+class VisitTablePseudoIterator: public TablePseudoIterator {
+    struct Impl;
+    std::unique_ptr<Impl> data;
 public:
-    virtual TableSample select_by(const Table&, const Criterion&) override;
-    virtual std::size_t count_by(const Table&, const Criterion&) override;
+    VisitTablePseudoIterator(std::vector<Visit>::iterator&&);
+    const Record& operator*() const override;
+    TablePseudoIterator& operator++() override;
+    bool operator==(const TablePseudoIterator&) override;
+};
+
+class AbonementTablePseudoIterator: public TablePseudoIterator {
+    struct Impl;
+    std::unique_ptr<Impl> data;
+public:
+    AbonementTablePseudoIterator(std::vector<std::shared_ptr<Abonement>>::iterator&&);
+    const Record& operator*() const override;
+    TablePseudoIterator& operator++() override;
+    bool operator==(const TablePseudoIterator&) override;
+};
+
+class SessionTablePseudoIterator: public TablePseudoIterator {
+    struct Impl;
+    std::unique_ptr<Impl> data;
+public:
+    SessionTablePseudoIterator(std::set<Session>::iterator&&);
+    const Record& operator*() const override;
+    TablePseudoIterator& operator++() override;
+    bool operator==(const TablePseudoIterator&) override;
 };
 
 class VisitTableAggregator: public TableAggregator {
-public:
-    virtual int sum(const Table&) override;
-    virtual int mean(const Table&) override;
-    virtual std::vector<std::weak_ptr<Record>> top_n(const Table&, std::size_t) override;
+    int sum(const Table&) override;
+    int mean(const Table&) override;
+    TableSample top_n(const Table&, std::size_t) override;
 };
 
-class VisitTableCleaner: public TableCleaner {
-public:
-    virtual void remove_by(const Table&, const Criterion&) override;
+class SessionTableAggregator: public TableAggregator {
+    int sum(const Table&) override;
+    int mean(const Table&) override;
+    TableSample top_n(const Table&, std::size_t) override;
 };
