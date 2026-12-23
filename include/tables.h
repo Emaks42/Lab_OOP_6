@@ -95,12 +95,14 @@ public:
 };
 
 class VisitTableAggregator: public TableAggregator {
+public:
     unsigned int sum(const Table&) override;
     unsigned int mean(const Table&) override;
     TableSample top_n(const Table&, std::size_t) override;
 };
 
 class SessionTableAggregator: public TableAggregator {
+public:
     unsigned int sum(const Table&) override;
     unsigned int mean(const Table&) override;
     TableSample top_n(const Table&, std::size_t) override;
