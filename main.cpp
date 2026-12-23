@@ -18,8 +18,8 @@ DateTime read_() {
     unsigned int h = 0, m_ = 0, s = 0;
     cin >> y >> m >> d >> h >> m_ >> s;
     try {
-        return DateTime(y,m,d,h,m_,s);
-    } catch (std::invalid_argument) {
+        return DateTime(y, m, d, h, m_, s);
+    } catch (const std::invalid_argument&) {
         cout << "error\n";
         return {};
     }
@@ -27,21 +27,22 @@ DateTime read_() {
 
 int main() {
     SessionTable t_s;
-    VisitTable t_v;
     AbonementTable t_a;
     string inp = "";
-    cin >> inp;
-    while (inp != "exit")
-    {
-        cin >> inp;
+    while (cin >> inp && inp != "exit") {
         if (inp == "add_abonement") {
-            cin >> inp;
-            if (inp == "month") {
-                DateTime d = read_();
+            string kind;
+            if (!(cin >> kind)) {
+                break;
+            }
+            DateTime d = read_();
+            if (d == DateTime()) {
+                continue;
+            }
+            if (kind == "month") {
                 MonthAbonement ab(d);
                 t_a.add_record(AbonementRecord(ab));
-            } else if (inp == "year") {
-                DateTime d = read_();
+            } else if (kind == "year") {
                 YearAbonement ab(d);
                 t_a.add_record(AbonementRecord(ab));
             }
@@ -50,28 +51,28 @@ int main() {
             if (d == DateTime()) {
                 continue;
             }
-            unsigned int p{};
+            unsigned int p = 0;
             cin >> p;
             int pr = 0;
             cin >> pr;
-            Session s = Session(d,p,(bool)pr);
+            Session s(d, p, pr != 0);
             t_s.add_record(SessionRecord(s));
         } else if (inp == "visit_session") {
             DateTime d = read_();
             if (d == DateTime()) {
                 continue;
             }
-            unsigned int p{};
+            unsigned int p = 0;
             cin >> p;
             int pr = 0;
             cin >> pr;
-            Session s = Session(d,p,(bool)pr);
-            if (t_s.find_record(SessionRecord(s)) == t_s.end()) {
+            Session s(d, p, pr != 0);
+            SessionRecord rec(s);
+            if (t_s.find_record(rec) == t_s.end()) {
                 cout << "error\n";
-                continue;
             }
         }
     }
-    
+
     return 0;
 }

@@ -14,9 +14,9 @@ public:
     Session();
     Session(const IDateTime&, unsigned int, bool);
     Session(const Session&);
-    Session(Session&&) noexcept = default;
-    Session& operator=(const Session&) = default;
-    Session& operator=(Session&&) noexcept = default;
+    Session(Session&&) noexcept;
+    Session& operator=(const Session&);
+    Session& operator=(Session&&) noexcept;
     ~Session();
     Visit add_visit(const Abonement*);
     unsigned int price() const;
@@ -26,4 +26,3 @@ public:
     bool operator==(const Session&) const;
     bool operator<(const Session&) const;
 };
-

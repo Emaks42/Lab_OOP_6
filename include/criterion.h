@@ -14,6 +14,7 @@ class PriceCriterion: public Criterion {
     std::unique_ptr<Impl> data;
 public:
     PriceCriterion(unsigned int);
+    ~PriceCriterion() override;
     bool check_record(const Record&) const override;
 };
 
@@ -22,6 +23,7 @@ class VisitCountCriterion: public Criterion {
     std::unique_ptr<Impl> data;
 public:
     VisitCountCriterion(std::size_t);
+    ~VisitCountCriterion() override;
     bool check_record(const Record&) const override;
 };
 

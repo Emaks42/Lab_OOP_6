@@ -18,9 +18,9 @@ public:
     bool add_record(const Record&) override;
     bool edit_record(const Record&, const Record&) override;
     bool remove_record(const Record&) override;
-    TablePseudoIterator& begin() const;
-    TablePseudoIterator& end() const;
-    std::size_t size() const;
+    TablePseudoIterator& begin() const override;
+    TablePseudoIterator& end() const override;
+    std::size_t size() const override;
 };
 
 class AbonementTable: public Table {
@@ -37,9 +37,9 @@ public:
     bool add_record(const Record&) override;
     bool edit_record(const Record&, const Record&) override;
     bool remove_record(const Record&) override;
-    TablePseudoIterator& begin() const;
-    TablePseudoIterator& end() const;
-    std::size_t size() const;
+    TablePseudoIterator& begin() const override;
+    TablePseudoIterator& end() const override;
+    std::size_t size() const override;
 };
 
 class VisitTable: public Table {
@@ -56,9 +56,9 @@ public:
     bool add_record(const Record&) override;
     bool edit_record(const Record&, const Record&) override;
     bool remove_record(const Record&) override;
-    TablePseudoIterator& begin() const;
-    TablePseudoIterator& end() const;
-    std::size_t size() const;
+    TablePseudoIterator& begin() const override;
+    TablePseudoIterator& end() const override;
+    std::size_t size() const override;
 };
 
 class VisitTablePseudoIterator: public TablePseudoIterator {
@@ -66,6 +66,7 @@ class VisitTablePseudoIterator: public TablePseudoIterator {
     std::unique_ptr<Impl> data;
 public:
     VisitTablePseudoIterator(std::vector<Visit>::iterator&&);
+    ~VisitTablePseudoIterator() override;
     const Record& operator*() const override;
     TablePseudoIterator& operator++() override;
     bool operator==(const TablePseudoIterator&) const override;
@@ -76,6 +77,7 @@ class AbonementTablePseudoIterator: public TablePseudoIterator {
     std::unique_ptr<Impl> data;
 public:
     AbonementTablePseudoIterator(std::vector<std::shared_ptr<Abonement>>::iterator&&);
+    ~AbonementTablePseudoIterator() override;
     const Record& operator*() const override;
     TablePseudoIterator& operator++() override;
     bool operator==(const TablePseudoIterator&) const override;
@@ -86,6 +88,7 @@ class SessionTablePseudoIterator: public TablePseudoIterator {
     std::unique_ptr<Impl> data;
 public:
     SessionTablePseudoIterator(std::set<Session>::iterator&&);
+    ~SessionTablePseudoIterator() override;
     const Record& operator*() const override;
     TablePseudoIterator& operator++() override;
     bool operator==(const TablePseudoIterator&) const override;

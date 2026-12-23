@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 #include "datetime.h"
 
 class Abonement {
@@ -8,6 +9,7 @@ public:
     virtual bool is_expried(const IDateTime&) const = 0;
     virtual const IDateTime& start_time() const = 0;
     virtual bool operator==(const Abonement& other) const = 0;
+    virtual std::shared_ptr<Abonement> clone() const = 0;
 };
 
 struct abonement_data;
@@ -22,6 +24,7 @@ public:
     bool is_expried(const IDateTime&) const override;
     const IDateTime& start_time() const override;
     bool operator==(const Abonement& other) const override;
+    std::shared_ptr<Abonement> clone() const override;
 };
 
 class YearAbonement: public Abonement {
@@ -34,4 +37,5 @@ public:
     bool is_expried(const IDateTime&) const override;
     const IDateTime& start_time() const override;
     bool operator==(const Abonement& other) const override;
+    std::shared_ptr<Abonement> clone() const override;
 };

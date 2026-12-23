@@ -23,8 +23,10 @@ public:
     DateTime();
     ~DateTime();
     DateTime(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+    DateTime(const DateTime&);
     DateTime(const IDateTime&);
     DateTime(DateTime&&) noexcept;
+    DateTime& operator=(const DateTime&);
     DateTime& operator=(const IDateTime&);
     DateTime& operator=(DateTime&&) noexcept;
     bool operator<(const IDateTime&) const override;

@@ -8,32 +8,39 @@
 
 #include <ostream>
 
-class SessionViewer{
+class SessionViewer {
 public:
     friend std::ostream& operator<<(std::ostream&, const Session&);
 };
 
-class MonthAbonementViewer{
+class MonthAbonementViewer {
 public:
     friend std::ostream& operator<<(std::ostream&, const MonthAbonement&);
 };
 
-class YearAbonementViewer{
+class YearAbonementViewer {
 public:
     friend std::ostream& operator<<(std::ostream&, const YearAbonement&);
 };
 
-class VisitViewer{
+class VisitViewer {
 public:
     friend std::ostream& operator<<(std::ostream&, const Visit&);
 };
 
-class IDateTimeViewer{
+class IDateTimeViewer {
 public:
     friend std::ostream& operator<<(std::ostream&, const IDateTime&);
 };
 
-class TableViewer{
+class TableViewer {
 public:
     friend std::ostream& operator<<(std::ostream&, const Table&);
 };
+
+std::ostream& operator<<(std::ostream&, const IDateTime&);
+std::ostream& operator<<(std::ostream&, const Session&);
+std::ostream& operator<<(std::ostream&, const MonthAbonement&);
+std::ostream& operator<<(std::ostream&, const YearAbonement&);
+std::ostream& operator<<(std::ostream&, const Visit&);
+std::ostream& operator<<(std::ostream&, const Table&);

@@ -7,41 +7,41 @@ struct PriceCriterion::Impl {
 };
 
 PriceCriterion::PriceCriterion(unsigned int price) {
+    data = std::make_unique<Impl>();
     data->price_ = price;
 }
+
+PriceCriterion::~PriceCriterion() = default;
 
 struct VisitCountCriterion::Impl {
     std::size_t count_;
 };
 
 VisitCountCriterion::VisitCountCriterion(std::size_t count) {
+    data = std::make_unique<Impl>();
     data->count_ = count;
 }
 
+VisitCountCriterion::~VisitCountCriterion() = default;
+
 bool PriceCriterion::check_record(const Record& rec) const {
-    if (!dynamic_cast<const SessionRecord*>(&rec) && !dynamic_cast<const VisitRecord*>(&rec)) {
-        return false;
+    if (auto* sr = dynamic_cast<const SessionRecord*>(&rec)) {
+        const Session* s = static_cast<const Session*>(sr->get_data());
+        return s && s->price() == data->price_;
     }
-    std::shared_ptr<Visit> data_ = std::shared_ptr<Visit>((Visit*)rec.get_data());
-    if (!data_) {
-        std::shared_ptr<Session> data__ = std::shared_ptr<Session>((Session*)rec.get_data());
-        if (!data__) {
-            return false;
-        }
-        return data__->price() == data->price_;
+    if (auto* vr = dynamic_cast<const VisitRecord*>(&rec)) {
+        const Visit* v = static_cast<const Visit*>(vr->get_data());
+        return v && v->price() == data->price_;
     }
-    return data_->price() == data->price_;
+    return false;
 }
 
 bool VisitCountCriterion::check_record(const Record& rec) const {
     if (!dynamic_cast<const SessionRecord*>(&rec)) {
         return false;
     }
-    std::shared_ptr<Session> data_ = std::shared_ptr<Session>((Session*)rec.get_data());
-    if (!data_) {
-        return false;
-    }
-    return data_->visit_times() == data->count_;
+    const Session* s = static_cast<const Session*>(rec.get_data());
+    return s && s->visit_times() == data->count_;
 }
 
 bool AllCriterion::check_record(const Record& rec [[maybe_unused]]) const {

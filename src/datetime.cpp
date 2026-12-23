@@ -6,6 +6,10 @@ struct DateTime::Impl {
     unsigned int h = 0, m_ = 0, s = 0;
 };
 
+DateTime::DateTime() {
+    data = std::make_unique<Impl>();
+}
+
 DateTime::DateTime(unsigned int year, unsigned int month, unsigned int day, unsigned int hour,
                    unsigned int minute, unsigned int second) {
     if (year < 1 || year > 9999) {
@@ -52,16 +56,37 @@ DateTime::DateTime(unsigned int year, unsigned int month, unsigned int day, unsi
     data->y = year;
 }
 
+DateTime::DateTime(const DateTime& other) {
+    data = std::make_unique<Impl>();
+    if (other.data) {
+        *data = *other.data;
+    }
+}
+
 DateTime::DateTime(const IDateTime& other) {
-    data->d = other.day();
-    data->h = other.hour();
-    data->m = other.month();
-    data->m_ = other.minute();
-    data->s = other.second();
-    data->y = other.year();
+    data = std::make_unique<Impl>();
+    *this = other;
+}
+
+DateTime& DateTime::operator=(const DateTime& other) {
+    if (this == &other) {
+        return *this;
+    }
+    if (!data) {
+        data = std::make_unique<Impl>();
+    }
+    if (other.data) {
+        *data = *other.data;
+    } else {
+        *data = Impl{};
+    }
+    return *this;
 }
 
 DateTime& DateTime::operator=(const IDateTime& other) {
+    if (!data) {
+        data = std::make_unique<Impl>();
+    }
     data->d = other.day();
     data->h = other.hour();
     data->m = other.month();
@@ -72,66 +97,72 @@ DateTime& DateTime::operator=(const IDateTime& other) {
 }
 
 bool DateTime::operator<(const IDateTime& other) const {
-    if (data->y < other.year()) {
-         return true;
+    if (data->y != other.year()) {
+        return data->y < other.year();
     }
-    if (data->m < other.month()) {
-         return true;
+    if (data->m != other.month()) {
+        return data->m < other.month();
     }
-    if (data->d < other.day()) {
-         return true;
+    if (data->d != other.day()) {
+        return data->d < other.day();
     }
-    if (data->h < other.hour()) {
-         return true;
+    if (data->h != other.hour()) {
+        return data->h < other.hour();
     }
-    if (data->m_ < other.minute()) {
-         return true;
+    if (data->m_ != other.minute()) {
+        return data->m_ < other.minute();
     }
-    if (data->s < other.second()) {
-         return true;
-    }
-    return false;
+    return data->s < other.second();
 }
 
 bool DateTime::operator>(const IDateTime& other) const {
-    if (data->y > other.year()) {
-         return true;
+    if (data->y != other.year()) {
+        return data->y > other.year();
     }
-    if (data->m > other.month()) {
-         return true;
+    if (data->m != other.month()) {
+        return data->m > other.month();
     }
-    if (data->d > other.day()) {
-         return true;
+    if (data->d != other.day()) {
+        return data->d > other.day();
     }
-    if (data->h > other.hour()) {
-         return true;
+    if (data->h != other.hour()) {
+        return data->h > other.hour();
     }
-    if (data->m_ > other.minute()) {
-         return true;
+    if (data->m_ != other.minute()) {
+        return data->m_ > other.minute();
     }
-    if (data->s > other.second()) {
-         return true;
-    }
-    return false;
+    return data->s > other.second();
 }
+
 bool DateTime::operator==(const IDateTime& other) const {
-    return !(*this < other) && !(*this > other);
+    return data->y == other.year() &&
+           data->m == other.month() &&
+           data->d == other.day() &&
+           data->h == other.hour() &&
+           data->m_ == other.minute() &&
+           data->s == other.second();
 }
+
 unsigned int DateTime::year() const {
     return data->y;
 }
+
 unsigned int DateTime::month() const {
     return data->m;
 }
+
 unsigned int DateTime::day() const {
     return data->d;
 }
+
 unsigned int DateTime::hour() const {
     return data->h;
 }
+
 unsigned int DateTime::minute() const {
     return data->m_;
 }
+
 unsigned int DateTime::second() const {
     return data->s;
 }
