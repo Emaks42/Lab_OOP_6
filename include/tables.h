@@ -13,12 +13,14 @@ public:
     SessionTable(SessionTable&&) noexcept;
     SessionTable& operator=(SessionTable);
     void swap(SessionTable&);
+    ~SessionTable();
     TablePseudoIterator& find_record(const Record&) override;
     bool add_record(const Record&) override;
     bool edit_record(const Record&, const Record&) override;
     bool remove_record(const Record&) override;
     TablePseudoIterator& begin() const;
     TablePseudoIterator& end() const;
+    std::size_t size() const;
 };
 
 class AbonementTable: public Table {
@@ -30,12 +32,14 @@ public:
     AbonementTable(AbonementTable&&) noexcept;
     AbonementTable& operator=(AbonementTable);
     void swap(AbonementTable&);
+    ~AbonementTable();
     TablePseudoIterator& find_record(const Record&) override;
     bool add_record(const Record&) override;
     bool edit_record(const Record&, const Record&) override;
     bool remove_record(const Record&) override;
     TablePseudoIterator& begin() const;
     TablePseudoIterator& end() const;
+    std::size_t size() const;
 };
 
 class VisitTable: public Table {
@@ -47,12 +51,14 @@ public:
     VisitTable(VisitTable&&) noexcept;
     VisitTable& operator=(VisitTable);
     void swap(VisitTable&);
+    ~VisitTable();
     TablePseudoIterator& find_record(const Record&) override;
     bool add_record(const Record&) override;
     bool edit_record(const Record&, const Record&) override;
     bool remove_record(const Record&) override;
     TablePseudoIterator& begin() const;
     TablePseudoIterator& end() const;
+    std::size_t size() const;
 };
 
 class VisitTablePseudoIterator: public TablePseudoIterator {
@@ -62,7 +68,7 @@ public:
     VisitTablePseudoIterator(std::vector<Visit>::iterator&&);
     const Record& operator*() const override;
     TablePseudoIterator& operator++() override;
-    bool operator==(const TablePseudoIterator&) override;
+    bool operator==(const TablePseudoIterator&) const override;
 };
 
 class AbonementTablePseudoIterator: public TablePseudoIterator {
@@ -72,7 +78,7 @@ public:
     AbonementTablePseudoIterator(std::vector<std::shared_ptr<Abonement>>::iterator&&);
     const Record& operator*() const override;
     TablePseudoIterator& operator++() override;
-    bool operator==(const TablePseudoIterator&) override;
+    bool operator==(const TablePseudoIterator&) const override;
 };
 
 class SessionTablePseudoIterator: public TablePseudoIterator {
@@ -82,17 +88,50 @@ public:
     SessionTablePseudoIterator(std::set<Session>::iterator&&);
     const Record& operator*() const override;
     TablePseudoIterator& operator++() override;
-    bool operator==(const TablePseudoIterator&) override;
+    bool operator==(const TablePseudoIterator&) const override;
 };
 
 class VisitTableAggregator: public TableAggregator {
-    int sum(const Table&) override;
-    int mean(const Table&) override;
+    unsigned int sum(const Table&) override;
+    unsigned int mean(const Table&) override;
     TableSample top_n(const Table&, std::size_t) override;
 };
 
 class SessionTableAggregator: public TableAggregator {
-    int sum(const Table&) override;
-    int mean(const Table&) override;
+    unsigned int sum(const Table&) override;
+    unsigned int mean(const Table&) override;
     TableSample top_n(const Table&, std::size_t) override;
+};
+
+class AbonementTableSelector: public TableSelector {
+public:
+    TableSample select_by(const Table&, const Criterion&) override;
+    std::size_t count_by(const Table&, const Criterion&) override;
+};
+
+class AbonementTableCleaner: public TableCleaner {
+public:
+    void remove_by(Table&, const Criterion&) override;
+};
+
+class SessionTableSelector: public TableSelector {
+public:
+    TableSample select_by(const Table&, const Criterion&) override;
+    std::size_t count_by(const Table&, const Criterion&) override;
+};
+
+class SessionTableCleaner: public TableCleaner {
+public:
+    void remove_by(Table&, const Criterion&) override;
+};
+
+class VisitTableSelector: public TableSelector {
+public:
+    TableSample select_by(const Table&, const Criterion&) override;
+    std::size_t count_by(const Table&, const Criterion&) override;
+};
+
+class VisitTableCleaner: public TableCleaner {
+public:
+    void remove_by(Table&, const Criterion&) override;
 };

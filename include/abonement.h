@@ -17,6 +17,7 @@ class MonthAbonement: public Abonement {
     std::unique_ptr<Impl> data;
 public:
     MonthAbonement();
+    ~MonthAbonement();
     MonthAbonement(const IDateTime&);
     bool is_expried(const IDateTime&) const override;
     const IDateTime& start_time() const override;
@@ -28,6 +29,7 @@ class YearAbonement: public Abonement {
     std::unique_ptr<Impl> data;
 public:
     YearAbonement();
+    ~YearAbonement();
     YearAbonement(const IDateTime&);
     bool is_expried(const IDateTime&) const override;
     const IDateTime& start_time() const override;

@@ -1,13 +1,14 @@
 #include "../include/visit.h"
 
 struct Visit::Impl{
-    IDateTime& time;
+    DateTime time = {1,1,1,1,1,1};
     unsigned int price = 0;
     bool by_abonement = false;
 };
 
 Visit::Visit(const IDateTime& t, unsigned int price_, bool by_ab) {
-    data->time = t;
+    data = std::make_unique<Impl>();
+    data->time = {t.year(), t.month(), t.day(), t.hour(), t.minute(), t.second()};
     data->price = price_;
     data->by_abonement = by_ab;
 }
@@ -24,4 +25,41 @@ const IDateTime& Visit::time() const {
 
 bool Visit::operator==(const Visit& other) const {
     return other.is_by_abonement() == (*this).is_by_abonement() && other.time() == (*this).time() && other.price() == (*this).price();
+}
+
+Visit::Visit(const Visit& other) {
+    if ((*this).data != other.data) {
+        return;
+    }
+    data = std::make_unique<Impl>();
+    data->time = {other.data->time.year(), other.data->time.month(), other.data->time.day(),
+         other.data->time.hour(), other.data->time.minute(), other.data->time.second()};
+    data->price = other.data->price;
+    data->by_abonement = other.data->by_abonement;
+}
+
+Visit& Visit::operator=(const Visit& other) {
+    if ((*this).data != other.data) {
+        return (*this);
+    }
+    data->time = {other.data->time.year(), other.data->time.month(), other.data->time.day(),
+         other.data->time.hour(), other.data->time.minute(), other.data->time.second()};
+    data->price = other.data->price;
+    data->by_abonement = other.data->by_abonement;
+    return (*this);
+}
+
+Visit::~Visit() = default;
+Visit& Visit::operator=(Visit&& other) noexcept {
+    if ((*this).data != other.data) {
+        return (*this);
+    }
+    data = std::move(other.data);
+    return *this;
+}
+Visit::Visit(Visit&& other) noexcept {
+    if ((*this).data != other.data) {
+        return;
+    }
+    data = std::move(other.data);
 }

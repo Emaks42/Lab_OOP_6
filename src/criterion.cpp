@@ -19,13 +19,12 @@ VisitCountCriterion::VisitCountCriterion(std::size_t count) {
 }
 
 bool PriceCriterion::check_record(const Record& rec) const {
-    std::shared_ptr<void> check_ = rec.get_data().lock();
-    if (!check_) {
+    if (!dynamic_cast<const SessionRecord*>(&rec) && !dynamic_cast<const VisitRecord*>(&rec)) {
         return false;
     }
-    std::shared_ptr<Visit> data_ = std::dynamic_pointer_cast<Visit>(rec.get_data().lock());
+    std::shared_ptr<Visit> data_ = std::shared_ptr<Visit>((Visit*)rec.get_data());
     if (!data_) {
-        std::shared_ptr<Session> data__ = std::dynamic_pointer_cast<Session>(rec.get_data().lock());
+        std::shared_ptr<Session> data__ = std::shared_ptr<Session>((Session*)rec.get_data());
         if (!data__) {
             return false;
         }
@@ -35,17 +34,16 @@ bool PriceCriterion::check_record(const Record& rec) const {
 }
 
 bool VisitCountCriterion::check_record(const Record& rec) const {
-    std::shared_ptr<void> check_ = rec.get_data().lock();
-    if (!check_) {
+    if (!dynamic_cast<const SessionRecord*>(&rec)) {
         return false;
     }
-    std::shared_ptr<Session> data_ = std::dynamic_pointer_cast<Session>(rec.get_data().lock());
+    std::shared_ptr<Session> data_ = std::shared_ptr<Session>((Session*)rec.get_data());
     if (!data_) {
         return false;
     }
     return data_->visit_times() == data->count_;
 }
 
-bool AllCriterion::check_record(const Record& rec) const {
+bool AllCriterion::check_record(const Record& rec [[maybe_unused]]) const {
     return true;
 }

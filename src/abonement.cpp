@@ -1,19 +1,21 @@
 #include "../include/abonement.h"
 
 struct MonthAbonement::Impl {
-    IDateTime& start_time;
+    DateTime start_time{1,1,1,1,1,1};
 };
 
 struct YearAbonement::Impl {
-    IDateTime& start_time;
+    DateTime start_time{1,1,1,1,1,1};
 };
 
-MonthAbonement::MonthAbonement(const IDateTime& time) {
-    data->start_time = time;
+MonthAbonement::MonthAbonement(const IDateTime& t) {
+    data = std::make_unique<Impl>();
+    data->start_time = {t.year(), t.month(), t.day(), t.hour(), t.minute(), t.second()};
 }
 
-YearAbonement::YearAbonement(const IDateTime& time) {
-    data->start_time = time;
+YearAbonement::YearAbonement(const IDateTime& t) {
+    data = std::make_unique<Impl>();
+    data->start_time = {t.year(), t.month(), t.day(), t.hour(), t.minute(), t.second()};
 }
 
 bool YearAbonement::is_expried(const IDateTime& cur_time) const {
@@ -44,9 +46,10 @@ bool YearAbonement::is_expried(const IDateTime& cur_time) const {
     if (cur_time.second() - data->start_time.second() > 0) {
         return false;
     }
+    return true;
 }
 
-bool YearAbonement::is_expried(const IDateTime& cur_time) const {
+bool MonthAbonement::is_expried(const IDateTime& cur_time) const {
     if (data->start_time < cur_time) {
         return false;
     }
@@ -74,6 +77,7 @@ bool YearAbonement::is_expried(const IDateTime& cur_time) const {
     if (cur_time.second() - data->start_time.second() > 0) {
         return false;
     }
+    return true;
 }
 
 const IDateTime& YearAbonement::start_time() const {
@@ -97,3 +101,6 @@ bool YearAbonement::operator==(const Abonement& other) const {
     }
     return other.start_time() == (*this).start_time();
 }
+
+MonthAbonement::~MonthAbonement() = default;
+YearAbonement::~YearAbonement() = default;

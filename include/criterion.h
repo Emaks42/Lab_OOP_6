@@ -1,7 +1,7 @@
 #pragma once
 
 #include <memory>
-#include <record.h>
+#include "record.h"
 
 class Criterion {
 public:

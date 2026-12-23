@@ -8,6 +8,9 @@ struct DateTime::Impl {
 
 DateTime::DateTime(unsigned int year, unsigned int month, unsigned int day, unsigned int hour,
                    unsigned int minute, unsigned int second) {
+    if (year < 1 || year > 9999) {
+        throw std::invalid_argument("Year must be in range [1, 9999]");
+    }
     if (month < 1 || month > 12) {
         throw std::invalid_argument("Month must be in range [1, 12]");
     }
@@ -40,6 +43,32 @@ DateTime::DateTime(unsigned int year, unsigned int month, unsigned int day, unsi
     if (second > 59) {
         throw std::invalid_argument("Second must be in range [0, 59]");
     }
+    data = std::make_unique<Impl>();
+    data->d = day;
+    data->h = hour;
+    data->m = month;
+    data->m_ = minute;
+    data->s = second;
+    data->y = year;
+}
+
+DateTime::DateTime(const IDateTime& other) {
+    data->d = other.day();
+    data->h = other.hour();
+    data->m = other.month();
+    data->m_ = other.minute();
+    data->s = other.second();
+    data->y = other.year();
+}
+
+DateTime& DateTime::operator=(const IDateTime& other) {
+    data->d = other.day();
+    data->h = other.hour();
+    data->m = other.month();
+    data->m_ = other.minute();
+    data->s = other.second();
+    data->y = other.year();
+    return *this;
 }
 
 bool DateTime::operator<(const IDateTime& other) const {
@@ -88,21 +117,25 @@ bool DateTime::operator>(const IDateTime& other) const {
 bool DateTime::operator==(const IDateTime& other) const {
     return !(*this < other) && !(*this > other);
 }
-int DateTime::year() const {
+unsigned int DateTime::year() const {
     return data->y;
 }
-int DateTime::month() const {
+unsigned int DateTime::month() const {
     return data->m;
 }
-int DateTime::day() const {
+unsigned int DateTime::day() const {
     return data->d;
 }
-int DateTime::hour() const {
+unsigned int DateTime::hour() const {
     return data->h;
 }
-int DateTime::minute() const {
+unsigned int DateTime::minute() const {
     return data->m_;
 }
-int DateTime::second() const {
+unsigned int DateTime::second() const {
     return data->s;
 }
+
+DateTime::~DateTime() = default;
+DateTime::DateTime(DateTime&&) noexcept = default;
+DateTime& DateTime::operator=(DateTime&&) noexcept = default;

@@ -13,6 +13,11 @@ private:
 public:
     Session();
     Session(const IDateTime&, unsigned int, bool);
+    Session(const Session&);
+    Session(Session&&) noexcept = default;
+    Session& operator=(const Session&) = default;
+    Session& operator=(Session&&) noexcept = default;
+    ~Session();
     Visit add_visit(const Abonement*);
     unsigned int price() const;
     const IDateTime& time() const;

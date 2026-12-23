@@ -1,37 +1,44 @@
 #include "../include/record.h"
 
 struct VisitRecord::Impl {
-    std::shared_ptr<Visit> content;
+    void* content;
 };
 
-std::weak_ptr<void> VisitRecord::get_data() const {
-    return std::weak_ptr<void>(data->content);
+void* VisitRecord::get_data() const {
+    return data->content;
 }
 
 VisitRecord::VisitRecord(const Visit& v) {
-    data->content = std::make_shared<Visit>(v);
+    data = std::make_unique<Impl>();
+    data->content = (void*)(new Visit(v));
 }
 
 struct AbonementRecord::Impl {
-    std::shared_ptr<Abonement> content;
+    void* content;
 };
 
-std::weak_ptr<void> AbonementRecord::get_data() const {
-    return std::weak_ptr<void>(data->content);
+void* AbonementRecord::get_data() const {
+    return data->content;
 }
 
-AbonementRecord::AbonementRecord(const Abonement& a) {
-    data->content = std::make_shared<Abonement>(a);
+AbonementRecord::AbonementRecord(Abonement& a) {
+    data = std::make_unique<Impl>();
+    data->content = (void*)(&a);
 }
 
 struct SessionRecord::Impl {
-    std::shared_ptr<Session> content;
+    void* content;
 };
 
-std::weak_ptr<void> SessionRecord::get_data() const {
-    return std::weak_ptr<void>(data->content);
+void* SessionRecord::get_data() const {
+    return data->content;
 }
 
 SessionRecord::SessionRecord(const Session& s) {
-    data->content = std::make_shared<Session>(s);
+    data = std::make_unique<Impl>();
+    data->content = (void*)(new Session(s));
 }
+
+VisitRecord::~VisitRecord() = default;
+SessionRecord::~SessionRecord() = default;
+AbonementRecord::~AbonementRecord() = default;

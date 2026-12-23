@@ -3,7 +3,7 @@
 #include <stdexcept>
 
 struct TableSample::Impl {
-    std::vector<std::shared_ptr<Record>> data_;
+    std::vector<std::shared_ptr<const Record>> data_;
 };
 
 const Record& TableSample::operator[](std::size_t pos) const {
@@ -14,31 +14,22 @@ const Record& TableSample::operator[](std::size_t pos) const {
 }
 
 void TableSample::add(const Record& r) {
-    data->data_.push_back(std::make_shared<Record>(r));
+    data->data_.push_back(std::shared_ptr<const Record>(&r));
 }
 std::size_t TableSample::size() const {
     return data->data_.size();
 }
 
-TableSample TableSelector::select_by(const Table& t, const Criterion& c) {
-    TableSample s;
-    for (auto i = t.begin(); !(i == t.end()); ++i) {
-        if (c.check_record(*i)) {
-            s.add(*i);
-        }
-    }
-}
-std::size_t TableSelector::count_by(const Table& t, const Criterion& c) {
-    std::size_t count = 0;
-    for (auto i = t.begin(); !(i == t.end()); ++i) {
-        count += (int)(c.check_record(*i));
-    }
+TableSample::~TableSample() = default;
+
+TableSample::TableSample(const TableSample& other) {
+    data->data_ = other.data->data_;
 }
 
-void TableCleaner::remove_by(Table& t, const Criterion& c) {
-    for (auto i = t.begin(); !(i == t.end()); ++i) {
-        if (c.check_record(*i)) {
-            t.remove_record(*i);
-        }
-    }
+TableSample::TableSample() {
+    data->data_ = std::vector<std::shared_ptr<const Record>>();
+}
+
+TableSample::TableSample(TableSample&& other) {
+    data = std::move(other.data);
 }

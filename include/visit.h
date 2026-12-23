@@ -8,6 +8,11 @@ class Visit {
 public:
     Visit();
     Visit(const IDateTime&, unsigned int, bool);
+    Visit(const Visit&);
+    Visit(Visit&&) noexcept;
+    Visit& operator=(const Visit&);
+    Visit& operator=(Visit&&) noexcept;
+    ~Visit();
     bool is_by_abonement() const;
     unsigned int price() const;
     const IDateTime& time() const;
